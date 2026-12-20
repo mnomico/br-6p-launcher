@@ -12,6 +12,8 @@ class Result:
 	var error := ""
 	var files := PackedStringArray()
 	var detail := ""
+	## Whether mod.pck was built (Installer.prepare leaves it as it was when nothing changed).
+	var rebuilt := false
 
 	func ok() -> bool:
 		return error == ""

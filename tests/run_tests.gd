@@ -7,6 +7,7 @@ const SUITES := [
 	preload("res://tests/test_pack_reader.gd"),
 	preload("res://tests/test_vcdiff.gd"),
 	preload("res://tests/test_install.gd"),
+	preload("res://tests/test_prepare.gd"),
 ]
 
 

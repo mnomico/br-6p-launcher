@@ -84,12 +84,45 @@ static func install(package : ModPackage, game_dir : String, exe := "", path_sty
 		return _write_error(mod_dir.path_join(STATE))
 	f.store_string(JSON.stringify(state, "\t"))
 	f.close()
+	r.rebuilt = true
 	return r
+
+
+## Leaves the mod ready to start, doing as little as possible: if the .exe has the
+## size and date of the install state and the mod version didn't change, it's
+## ready without reading the game's pack. Otherwise it reads the pack index, checks
+## the MD5 of the files the mod touches and the engine version, and rebuilds.
+## Strict: if anything doesn't match, it installs nothing.
+static func prepare(package : ModPackage, game_dir : String, exe := "", path_style := default_path_style()) -> ModBuilder.Result:
+	if exe == "":
+		exe = exe_path(game_dir)
+	if is_up_to_date(package, game_dir, exe):
+		return ModBuilder.Result.new()
+	return install(package, game_dir, exe, path_style)
+
+
+static func is_up_to_date(package : ModPackage, game_dir : String, exe : String) -> bool:
+	var state := read_state(game_dir)
+	var f := FileAccess.open(exe, FileAccess.READ)
+	if state.is_empty() or f == null:
+		return false
+	if f.get_length() != int(state.get("exe_size", -1)) or FileAccess.get_modified_time(exe) != int(state.get("exe_mtime", -1)):
+		return false
+	if state.get("mod_version", "") != package.version():
+		return false
+	var files : Dictionary = state.get("files", {})
+	for rel in files:
+		if not FileAccess.file_exists(game_dir.path_join(rel)):
+			return false
+	return true
 
 
 ## Install state of game_dir, or {} if the mod isn't installed there.
 static func read_state(game_dir : String) -> Dictionary:
-	var parsed = JSON.parse_string(FileAccess.get_file_as_string(game_dir.path_join(MOD_DIR).path_join(STATE)))
+	var path := game_dir.path_join(MOD_DIR).path_join(STATE)
+	if not FileAccess.file_exists(path):
+		return {}
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
 	return parsed if parsed is Dictionary else {}
 
 

@@ -17,13 +17,16 @@ static func run(args : PackedStringArray) -> int:
 		opts[kv[0]] = kv[1] if kv.size() > 1 else ""
 	match command:
 		"install":
-			return install(opts)
+			return install(opts, false)
+		"prepare":
+			return install(opts, true)
 		_:
 			printerr("Unknown command: %s" % command)
 			return 2
 
 
-static func install(opts : Dictionary) -> int:
+## install builds and installs always; prepare only when something changed.
+static func install(opts : Dictionary, only_if_needed : bool) -> int:
 	var package := ModPackage.open(opts.get("package", ""))
 	if package == null:
 		printerr("Can't read the mod package: %s" % opts.get("package", ""))
@@ -32,9 +35,13 @@ static func install(opts : Dictionary) -> int:
 	if opts.has("path-style"):
 		style = PATH_STYLES[opts["path-style"]]
 	var game_dir : String = opts.get("game", "")
-	var r := Installer.install(package, game_dir, opts.get("exe", ""), style)
+	var r : ModBuilder.Result
+	if only_if_needed:
+		r = Installer.prepare(package, game_dir, opts.get("exe", ""), style)
+	else:
+		r = Installer.install(package, game_dir, opts.get("exe", ""), style)
 	if not r.ok():
 		printerr("Install failed: %s %s %s" % [r.error, r.detail, ", ".join(r.files)])
 		return 1
-	print("Installed mod %s in %s" % [package.version(), game_dir])
+	print("%s mod %s in %s" % ["Installed" if r.rebuilt else "Up to date:", package.version(), game_dir])
 	return 0
