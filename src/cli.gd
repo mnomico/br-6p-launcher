@@ -22,6 +22,8 @@ static func run(args : PackedStringArray) -> int:
 			return install(opts, true)
 		"locate":
 			return locate()
+		"uninstall":
+			return uninstall(opts)
 		"launch":
 			return launch(opts)
 		_:
@@ -72,3 +74,16 @@ static func launch(opts : Dictionary) -> int:
 	var cmd := GameLauncher.command(steam, opts.has("with-mod"))
 	print("Running: %s %s" % [cmd[0], " ".join(cmd[1])])
 	return 0 if GameLauncher.launch(steam, opts.has("with-mod")) else 1
+
+
+## Removes the mod from the game folder: uninstall [--game=GAME_DIR].
+static func uninstall(opts : Dictionary) -> int:
+	var game_dir : String = opts.get("game", "")
+	if game_dir == "":
+		game_dir = LauncherConfig.load_from().resolve_game_dir()
+	var r := Uninstaller.uninstall(game_dir)
+	for rel in r.removed:
+		print("Removed %s" % rel)
+	for s in r.skipped:
+		printerr("Left %s (%s)" % [s["path"], s["reason"]])
+	return 0 if r.ok() else 1

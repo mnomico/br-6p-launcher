@@ -4,6 +4,7 @@ extends Node
 ##   godot --headless --path . -- install|prepare --package=PACKAGE.zip --game=GAME_DIR
 ##         [--exe=PACK_FILE] [--path-style=windows|proton|native]
 ##   godot --headless --path . -- locate
+##   godot --headless --path . -- uninstall [--game=GAME_DIR]
 ##   godot --headless --path . -- launch [--with-mod]
 ## install always builds; prepare only when the game or the mod changed. Without
 ## --game they use the game folder found in Steam.
