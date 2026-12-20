@@ -5,7 +5,9 @@ extends RefCounted
 
 const TABLE := {
 	"en": {
-		"title": "BUCKSHOT ROULETTE 6 PLAYER MOD",
+		"title": "BUCKSHOT ROULETTE",
+		"subtitle": "6 PLAYER MOD",
+		"exit": "Exit",
 		"game": "Game",
 		"mod": "Mod",
 		"checking": "…",
@@ -38,7 +40,9 @@ const TABLE := {
 		"launch_failed": "Steam couldn't be started.",
 	},
 	"es": {
-		"title": "BUCKSHOT ROULETTE 6 PLAYER MOD",
+		"title": "BUCKSHOT ROULETTE",
+		"subtitle": "MOD PARA 6 JUGADORES",
+		"exit": "Salir",
 		"game": "Juego",
 		"mod": "Mod",
 		"checking": "…",

@@ -11,6 +11,7 @@ extends Node
 ## For development, the window over other folders, optionally saving a screenshot:
 ##   godot --path . -- ui [--home=DIR] [--config=FILE] [--store=DIR] [--language=en|es]
 ##         [--path-style=...] [--api=RELEASES_URL | --no-update] [--screenshot=FILE.png]
+##         [--theme-exe=GAME_EXE] (the look of that game, also when the folders are fake)
 
 
 func _ready() -> void:
@@ -36,6 +37,8 @@ func _dev_ui(args : PackedStringArray) -> void:
 	if opts.has("path-style"):
 		ui.path_style = Cli.PATH_STYLES[opts["path-style"]]
 	ui.check_updates = not opts.has("no-update")
+	if opts.has("theme-exe"):
+		ui.game_theme = GameTheme.load_from(opts["theme-exe"])
 	if opts.has("api"):
 		ui.updater.api_url = opts["api"]
 	add_child(ui)

@@ -12,7 +12,7 @@ The tests cover the launcher's core over fake folders. Real Steam, Proton, nativ
 - [ ] Windows: `br-6p-launcher.exe` opens (after "More info" → "Run anyway" in SmartScreen).
 - [ ] Linux: the AppImage opens.
 - [ ] The window is in Spanish with the system in Spanish, and in English otherwise.
-- [ ] Both lines end in ✔, the screenshot of the table is the one of the latest mod release, and "What's new" opens that release.
+- [ ] The window looks like the game's main menu: its font, its hover and click sounds and its cursor. Both status lines at the bottom left are white (not red), the table behind the menu is the one of the latest mod release, and "What's new" opens that release.
 
 ## Playing
 
@@ -24,7 +24,7 @@ The tests cover the launcher's core over fake folders. Real Steam, Proton, nativ
 
 ## Game updated
 
-- [ ] Simulate an update: copy `Buckshot Roulette.exe` aside, then `touch` it (Linux) or change its date (Windows). The launcher rebuilds the mod and both lines end in ✔.
+- [ ] Simulate an update: copy `Buckshot Roulette.exe` aside, then `touch` it (Linux) or change its date (Windows). The launcher rebuilds the mod and both status lines are white.
 - [ ] With `--mod6p` in the game's launch options in Steam and the date changed again without opening the launcher, the game starts as the original and the menu shows the "the game was updated" notice, in the game's language (Spanish or English).
 - [ ] Remove `--mod6p` from the launch options.
 

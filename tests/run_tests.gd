@@ -12,6 +12,7 @@ const SUITES := [
 	preload("res://tests/test_uninstall.gd"),
 	preload("res://tests/test_strings.gd"),
 	preload("res://tests/test_updater.gd"),
+	preload("res://tests/test_game_theme.gd"),
 ]
 
 
