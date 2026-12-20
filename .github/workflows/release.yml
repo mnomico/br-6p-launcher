@@ -39,6 +39,7 @@ jobs:
       - name: Install rcedit, to put the icon in the Windows .exe
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq wine64 icoutils > /dev/null
+          pip install -q pefile
           curl -sSfLo "$HOME/rcedit-x64.exe" https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe
           wine="$(command -v wine64 || command -v wine)"
           mkdir -p "$HOME/.config/godot"
@@ -60,7 +61,9 @@ jobs:
 
       - name: Check the icon of the .exe
         run: |
-          wrestool -x -t 14 build/windows/br-6p-launcher.exe -o exe-icon.ico
+          # GODOT_ICON is the group Windows shows; wrestool fails on a group that doesn't match its images.
+          wrestool -x -t 14 -n GODOT_ICON build/windows/br-6p-launcher.exe -o exe-icon.ico 2>&1 | tee wrestool.log
+          ! grep -q mismatch wrestool.log
           icotool -l exe-icon.ico
           icotool -x -w 256 -h 256 exe-icon.ico -o exe-icon.png
           diff="$(compare -metric AE exe-icon.png icon.png null: 2>&1 || true)"

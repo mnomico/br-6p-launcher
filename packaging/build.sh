@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Exports the launcher for Windows (one .exe with the pack embedded) and Linux
 # (an AppImage) into build/. Needs Godot 4.1.1 with its official export templates
-# installed, and appimagetool.
+# installed, rcedit and wine set in the editor settings (for the .exe icon),
+# python3 with pefile, and appimagetool.
 #   GODOT=godot APPIMAGETOOL=appimagetool packaging/build.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -13,6 +14,7 @@ mkdir -p build/windows build/linux
 "$GODOT" --headless --path . --export-release Windows build/windows/br-6p-launcher.exe
 "$GODOT" --headless --path . --export-release Linux build/linux/br-6p-launcher.x86_64
 [ -f build/windows/br-6p-launcher.exe ] && [ -f build/linux/br-6p-launcher.x86_64 ] || { echo "The export failed" >&2; exit 1; }
+python3 packaging/fix_exe_icon.py build/windows/br-6p-launcher.exe
 
 APPDIR="$(mktemp -d)/AppDir"
 mkdir -p "$APPDIR/usr/bin"
