@@ -15,6 +15,7 @@ func run() -> void:
 	test_exe_in_list()
 	test_foreign_file_in_mod_dir()
 	test_foreign_override()
+	test_relative_game_dir()
 
 
 func installed(name : String) -> String:
@@ -157,3 +158,8 @@ func test_foreign_override() -> void:
 	var r := Uninstaller.uninstall(game_dir)
 	expect(reasons(r).get("override.cfg"), Uninstaller.REASON_CHANGED, "uninstall: never deletes an override.cfg it didn't write")
 	expect(FileAccess.get_file_as_string(game_dir.path_join("override.cfg")), foreign, "uninstall: the foreign override.cfg stays as it is")
+
+
+func test_relative_game_dir() -> void:
+	var r := Uninstaller.uninstall("br6p-relative-game")
+	expect([r.removed.size(), r.skipped.size()], [0, 0], "uninstall: a relative game folder does nothing")

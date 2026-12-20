@@ -31,6 +31,9 @@ class Result:
 
 static func uninstall(game_dir : String) -> Result:
 	var r := Result.new()
+	if not game_dir.is_absolute_path():
+		return r
+	game_dir = game_dir.simplify_path()
 	var mod_dir := game_dir.path_join(Installer.MOD_DIR)
 	var state := Installer.read_state(game_dir)
 	var files : Dictionary = state.get("files", {})
@@ -57,7 +60,7 @@ static func refusal(game_dir : String, rel : String, recorded_md5 : String) -> S
 	if rel.is_absolute_path() or rel.contains("\\") or rel.contains(":") or ".." in rel.split("/"):
 		return REASON_OUTSIDE
 	var path := game_dir.path_join(rel).simplify_path()
-	if not path.begins_with(game_dir.simplify_path() + "/"):
+	if not path.begins_with(game_dir + "/"):
 		return REASON_OUTSIDE
 	if not (rel == Installer.OVERRIDE or (rel.get_base_dir() == Installer.MOD_DIR and rel.get_file() != "")):
 		return REASON_NOT_OURS

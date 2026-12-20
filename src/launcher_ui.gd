@@ -104,6 +104,12 @@ func refresh() -> void:
 	else:
 		_set_line(_mod_icon, _mod_text, "fail", error_text(r.error))
 		_mod_text.tooltip_text = "\n".join(r.files) if not r.files.is_empty() else r.detail
+		if r.error == ModBuilder.ERR_BROKEN_PACKAGE:
+			# Forget the damaged download: the next time the updater downloads it again.
+			package = null
+			DirAccess.remove_absolute(store.package_path())
+			config.mod_version = ""
+			config.save()
 	_uninstall.visible = not Installer.read_state(game_dir).is_empty()
 
 
