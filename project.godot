@@ -9,6 +9,7 @@ config_version=5
 config/name="BR 6P Launcher"
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.1")
+config/icon="res://icon.png"
 
 [display]
 

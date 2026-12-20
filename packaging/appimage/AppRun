@@ -1,0 +1,5 @@
+#!/bin/sh
+# Starts the launcher from inside the AppImage. The launcher drops the
+# AppImage's environment before it runs Steam.
+HERE="$(dirname "$(readlink -f "$0")")"
+exec "$HERE/usr/bin/br-6p-launcher" "$@"
