@@ -96,9 +96,34 @@ static func install(package : ModPackage, game_dir : String, exe := "", path_sty
 static func prepare(package : ModPackage, game_dir : String, exe := "", path_style := default_path_style()) -> ModBuilder.Result:
 	if exe == "":
 		exe = exe_path(game_dir)
+	refresh_override(game_dir, path_style)
 	if is_up_to_date(package, game_dir, exe):
 		return ModBuilder.Result.new()
 	return install(package, game_dir, exe, path_style)
+
+
+## If the game folder moved (for example, the Steam library), rewrites the
+## override.cfg with the loader's new absolute path. Returns whether it rewrote it.
+## Only touches an override.cfg that this launcher wrote.
+static func refresh_override(game_dir : String, path_style : PathStyle) -> bool:
+	var state := read_state(game_dir)
+	var path := game_dir.path_join(OVERRIDE)
+	if state.is_empty() or not FileAccess.file_exists(path) or has_foreign_override(game_dir):
+		return false
+	var cfg := ConfigFile.new()
+	cfg.load(path)
+	if cfg.get_value("autoload", LOADER_AUTOLOAD, "") == "*" + loader_path(game_dir, path_style):
+		return false
+	if not write_override(game_dir, path_style, ModPackage.classes_from(state.get("global_script_classes", [])), ModPackage.settings_from(state.get("settings", {}))):
+		return false
+	state["path_style"] = path_style
+	state["files"][OVERRIDE] = FileAccess.get_md5(path)
+	var f := FileAccess.open(game_dir.path_join(MOD_DIR).path_join(STATE), FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(JSON.stringify(state, "\t"))
+	f.close()
+	return true
 
 
 static func is_up_to_date(package : ModPackage, game_dir : String, exe : String) -> bool:

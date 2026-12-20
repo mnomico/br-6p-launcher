@@ -37,10 +37,8 @@ func _empty(dir : String) -> void:
 	d.include_hidden = true
 	for f in d.get_files():
 		DirAccess.remove_absolute(dir.path_join(f))
-	var physical := d.get_current_dir()
 	for sub in d.get_directories():
-		var target := DirAccess.open(dir.path_join(sub))
-		if target != null and target.get_current_dir() != physical.path_join(sub):
+		if FsLinks.is_link(dir.path_join(sub)):
 			OS.execute("unlink", [dir.path_join(sub)])  # a link: remove it, never what it points to
 		else:
 			_empty(dir.path_join(sub))

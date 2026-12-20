@@ -20,6 +20,10 @@ static func run(args : PackedStringArray) -> int:
 			return install(opts, false)
 		"prepare":
 			return install(opts, true)
+		"locate":
+			return locate()
+		"launch":
+			return launch(opts)
 		_:
 			printerr("Unknown command: %s" % command)
 			return 2
@@ -35,6 +39,8 @@ static func install(opts : Dictionary, only_if_needed : bool) -> int:
 	if opts.has("path-style"):
 		style = PATH_STYLES[opts["path-style"]]
 	var game_dir : String = opts.get("game", "")
+	if game_dir == "":
+		game_dir = LauncherConfig.load_from().resolve_game_dir()
 	var r : ModBuilder.Result
 	if only_if_needed:
 		r = Installer.prepare(package, game_dir, opts.get("exe", ""), style)
@@ -45,3 +51,24 @@ static func install(opts : Dictionary, only_if_needed : bool) -> int:
 		return 1
 	print("%s mod %s in %s" % ["Installed" if r.rebuilt else "Up to date:", package.version(), game_dir])
 	return 0
+
+
+## Prints the Steam and game folders that the launcher would use.
+static func locate() -> int:
+	var config := LauncherConfig.load_from()
+	var steam := config.resolve_steam_dir()
+	var game := config.resolve_game_dir()
+	print("Steam: %s" % (steam if steam != "" else "not found"))
+	print("Game: %s" % (game if game != "" else "not found"))
+	return 0 if game != "" else 1
+
+
+## Starts the game through Steam: launch [--with-mod].
+static func launch(opts : Dictionary) -> int:
+	var steam := LauncherConfig.load_from().resolve_steam_dir()
+	if steam == "":
+		printerr("Steam not found")
+		return 1
+	var cmd := GameLauncher.command(steam, opts.has("with-mod"))
+	print("Running: %s %s" % [cmd[0], " ".join(cmd[1])])
+	return 0 if GameLauncher.launch(steam, opts.has("with-mod")) else 1

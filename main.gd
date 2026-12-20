@@ -3,7 +3,10 @@ extends Node
 ## that is also how the tests drive it:
 ##   godot --headless --path . -- install|prepare --package=PACKAGE.zip --game=GAME_DIR
 ##         [--exe=PACK_FILE] [--path-style=windows|proton|native]
-## install always builds; prepare only when the game or the mod changed.
+##   godot --headless --path . -- locate
+##   godot --headless --path . -- launch [--with-mod]
+## install always builds; prepare only when the game or the mod changed. Without
+## --game they use the game folder found in Steam.
 
 
 func _ready() -> void:

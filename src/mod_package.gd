@@ -54,8 +54,12 @@ func new_files() -> Array:
 ## Global classes for _global_script_classes, with the StringName fields that
 ## Godot writes in its own class cache.
 func global_script_classes() -> Array:
+	return classes_from(manifest.get("global_script_classes", []))
+
+
+static func classes_from(raw : Array) -> Array:
 	var classes := []
-	for c in manifest.get("global_script_classes", []):
+	for c in raw:
 		classes.append({
 			"base": StringName(c["base"]),
 			"class": StringName(c["class"]),
@@ -68,8 +72,11 @@ func global_script_classes() -> Array:
 
 ## Project settings the mod changes: "section/key" -> value.
 func settings() -> Dictionary:
+	return settings_from(manifest.get("settings", {}))
+
+
+static func settings_from(raw : Dictionary) -> Dictionary:
 	var out := {}
-	var raw : Dictionary = manifest.get("settings", {})
 	for key in raw:
 		out[key] = str_to_var(raw[key])
 	return out
