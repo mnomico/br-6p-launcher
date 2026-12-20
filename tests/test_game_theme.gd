@@ -31,10 +31,12 @@ func test_from_game() -> void:
 	expect(FileAccess.get_file_as_string("res://src/cli.gd").begins_with("class_name Cli"), true, "theme: the launcher's own files stay its own")
 	var exe := path("game/Buckshot Roulette.exe")
 	files = theme_files()
+	# Every game pack has these, and so does the exported launcher's.
 	files["res://.godot/uid_cache.bin"] = PackedByteArray([0, 0, 0, 0])
+	files["res://project.binary"] = PackedByteArray([0, 0, 0, 0])
 	FakeGame.write_exe(exe, files)
 	var t := GameTheme.load_from(exe)
-	expect([t.from_game, t.font is FontFile, t.font != ThemeDB.fallback_font], [true, true, true], "theme: the menu font comes from the game (the caches in .godot/ don't count as shadowing)")
+	expect([t.from_game, t.font is FontFile, t.font != ThemeDB.fallback_font], [true, true, true], "theme: the menu font comes from the game (project.binary and the caches in .godot/ don't count as shadowing)")
 	expect([t.hover_sound, t.cursor_hover], [null, null], "theme: what the game lacks stays empty")
 	expect(GameTheme.load_from(exe).from_game, true, "theme: loading it again works")
 

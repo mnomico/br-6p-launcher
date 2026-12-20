@@ -62,11 +62,13 @@ static func _mount(exe_path : String) -> bool:
 
 
 ## A mounted pack hides the launcher's loose files with the same path (when it
-## runs from source), so a game that has one isn't mounted. The engine's caches in
-## .godot/ are read only at startup and don't count.
+## runs from source), so a game that has one isn't mounted. The project settings
+## and the engine's caches in .godot/ are read only at startup and don't count.
 static func _shadows_launcher(pack : PackReader) -> bool:
 	for res_path in pack.entries:
-		if not res_path.begins_with("res://.godot/") and FileAccess.file_exists(res_path):
+		if res_path == "res://project.binary" or res_path.begins_with("res://.godot/"):
+			continue
+		if FileAccess.file_exists(res_path):
 			return true
 	return false
 

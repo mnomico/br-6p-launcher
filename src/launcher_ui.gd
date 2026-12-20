@@ -322,7 +322,9 @@ func _build() -> void:
 
 ## Narrows a label like the game's menu does, around its center.
 func _condense(l : Control) -> void:
-	l.resized.connect(func(): l.pivot_offset = l.size / 2)
+	var center := func(): l.pivot_offset = l.size / 2
+	l.resized.connect(center)
+	center.call_deferred()
 	l.scale.x = GameTheme.CONDENSE
 
 
