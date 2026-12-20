@@ -2,7 +2,7 @@
 
 Launcher for the Buckshot Roulette 6 player mod, for Windows and Linux. It finds the game you installed with Steam, builds the mod on your machine and starts it. It never modifies the game's `.exe` and never distributes game files.
 
-> Work in progress: the launcher has no window yet. A guide for players comes with the first release.
+> Work in progress: a guide for players comes with the first release.
 
 ## How it works
 
@@ -21,3 +21,4 @@ The project must stay on **Godot 4.1** (4.1.1): `PCKPacker` has to write the pac
 - Headless install: `godot --headless --path . -- install --package=PACKAGE.zip --game=GAME_DIR [--exe=PACK_FILE] [--path-style=windows|proton|native]`
 - Tests (fake Steam and game folders in a temporary directory): `godot --headless --path . -s res://tests/run_tests.gd`
 - VCDIFF fixtures, regenerated with `xdelta3`: `tests/fixtures/make_fixtures.sh`
+- Screenshots of every state of the window, in English and Spanish, over fake folders (needs `xvfb-run`): `GODOT=godot tests/ui_states.sh OUT_DIR`
