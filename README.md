@@ -10,7 +10,7 @@ This launcher finds the game you installed with Steam, builds the mod on your ma
    - **Windows:** `br-6p-launcher.exe`. It runs without installing anything.
    - **Linux:** `BR-6P-Launcher-x86_64.AppImage`. Make it executable (`chmod +x BR-6P-Launcher-x86_64.AppImage`, or from your file manager's properties) and open it. AppImages need FUSE: if it doesn't open, install `fuse2` (Arch), `libfuse2` (Debian, Ubuntu) or `fuse` (Fedora).
 2. Open it. It finds Steam and the game by itself, also in a secondary Steam library. If it doesn't, pick the **Steam folder** or the **Game folder** by hand; it remembers them.
-3. When both lines say ✔, press **Play with the mod**.
+3. When the status lines at the bottom left are white (not red), click **PLAY WITH THE MOD**.
 
 The launcher downloads every new version of the mod by itself. Without internet it keeps using the last one it downloaded.
 
