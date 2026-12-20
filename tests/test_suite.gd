@@ -27,7 +27,21 @@ func path(rel : String) -> String:
 ## Removes everything under root. Test-only: the launcher itself never deletes
 ## folders recursively.
 func cleanup() -> void:
+	_unlink(root)
 	_empty(root)
+
+
+## First every link goes (never what it points to), so none is left dangling.
+func _unlink(dir : String) -> void:
+	var d := DirAccess.open(dir)
+	if d == null:
+		return
+	d.include_hidden = true
+	for entry in Array(d.get_files()) + Array(d.get_directories()):
+		if FsLinks.is_link(dir.path_join(entry)):
+			OS.execute("unlink", [dir.path_join(entry)])
+		elif d.dir_exists(entry):
+			_unlink(dir.path_join(entry))
 
 
 func _empty(dir : String) -> void:
@@ -38,8 +52,5 @@ func _empty(dir : String) -> void:
 	for f in d.get_files():
 		DirAccess.remove_absolute(dir.path_join(f))
 	for sub in d.get_directories():
-		if FsLinks.is_link(dir.path_join(sub)):
-			OS.execute("unlink", [dir.path_join(sub)])  # a link: remove it, never what it points to
-		else:
-			_empty(dir.path_join(sub))
+		_empty(dir.path_join(sub))
 	DirAccess.remove_absolute(dir)
