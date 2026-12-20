@@ -1,0 +1,16 @@
+; Engine configuration file.
+; Keep this project on Godot 4.1: PCKPacker has to write the pack format
+; that Buckshot Roulette (Godot 4.1.1) reads.
+
+config_version=5
+
+[application]
+
+config/name="BR 6P Launcher"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.1")
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=600
