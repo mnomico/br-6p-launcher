@@ -16,8 +16,14 @@ var config : LauncherConfig
 var store : ModStore
 var home := OS.get_environment("HOME")
 var path_style := Installer.default_path_style()
-## Set by #39: the release notes of the downloaded version.
+## The release notes of the downloaded version, once the updater knows them.
 var release_url := RELEASES_URL
+## Whether to look for a new mod version when the window opens (off in screenshots).
+var check_updates := true
+var updater := Updater.new()
+var _update_checked := false
+## The latest mod version needs a newer launcher.
+var _launcher_outdated := false
 
 var steam_dir := ""
 var game_dir := ""
@@ -46,6 +52,7 @@ func _init(launcher_config := LauncherConfig.load_from(), mod_store := ModStore.
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	_build()
+	add_child(updater)
 	refresh()
 
 
@@ -56,6 +63,15 @@ func refresh() -> void:
 	_play.disabled = true
 	_original.disabled = true
 	await get_tree().process_frame
+	if check_updates and not _update_checked:
+		_update_checked = true
+		var u : Updater.Result = await updater.update(store, config)
+		if u.release_url != "":
+			release_url = u.release_url
+		if u.launcher_url != "":
+			show_launcher_update(u.launcher_url)
+		if u.status == Updater.STATUS_LAUNCHER_OUTDATED:
+			_launcher_outdated = true
 	steam_dir = config.resolve_steam_dir(home)
 	game_dir = config.resolve_game_dir(home)
 	_steam_path.text = steam_dir
@@ -73,6 +89,9 @@ func refresh() -> void:
 	_uninstall.visible = game_dir != "" and not Installer.read_state(game_dir).is_empty()
 	if game_dir == "":
 		_set_line(_mod_icon, _mod_text, "fail", Strings.t("mod_no_game"))
+		return
+	if _launcher_outdated:
+		_set_line(_mod_icon, _mod_text, "fail", Strings.t("mod_launcher_outdated"))
 		return
 	var package := store.package()
 	if package == null:

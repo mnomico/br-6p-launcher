@@ -14,7 +14,7 @@ for state in ok no_game game_changed foreign_override; do
 	for lang in en es; do
 		xvfb-run -a -s "-screen 0 1280x800x24" "$GODOT" --rendering-driver opengl3 --path . -- ui \
 			--home="$WORK/$state/home" --config="$WORK/$state/config.cfg" --store="$WORK/$state/store" \
-			--language="$lang" --path-style=native --screenshot="$OUT/$state-$lang.png" > /dev/null 2>&1
+			--language="$lang" --path-style=native --no-update --screenshot="$OUT/$state-$lang.png" > /dev/null 2>&1
 	done
 done
 ls "$OUT"

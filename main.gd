@@ -10,7 +10,7 @@ extends Node
 ## --game they use the game folder found in Steam.
 ## For development, the window over other folders, optionally saving a screenshot:
 ##   godot --path . -- ui [--home=DIR] [--config=FILE] [--store=DIR] [--language=en|es]
-##         [--path-style=...] [--screenshot=FILE.png]
+##         [--path-style=...] [--api=RELEASES_URL | --no-update] [--screenshot=FILE.png]
 
 
 func _ready() -> void:
@@ -35,6 +35,9 @@ func _dev_ui(args : PackedStringArray) -> void:
 		ui.home = opts["home"]
 	if opts.has("path-style"):
 		ui.path_style = Cli.PATH_STYLES[opts["path-style"]]
+	ui.check_updates = not opts.has("no-update")
+	if opts.has("api"):
+		ui.updater.api_url = opts["api"]
 	add_child(ui)
 	if opts.has("screenshot"):
 		for i in 30:
