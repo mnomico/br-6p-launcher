@@ -61,7 +61,8 @@ jobs:
       - name: Check the icon of the .exe
         run: |
           wrestool -x -t 14 build/windows/br-6p-launcher.exe -o exe-icon.ico
-          convert 'exe-icon.ico[0]' -resize 256x256 exe-icon.png
+          icotool -l exe-icon.ico
+          icotool -x -w 256 -h 256 exe-icon.ico -o exe-icon.png
           diff="$(compare -metric AE exe-icon.png icon.png null: 2>&1 || true)"
           echo "Pixels that differ from icon.png: $diff"
           [ "$diff" -lt 2000 ]
