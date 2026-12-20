@@ -36,6 +36,14 @@ jobs:
           curl -sSfLo appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
           chmod +x appimagetool && sudo mv appimagetool /usr/local/bin/appimagetool
 
+      - name: Install rcedit, to put the icon in the Windows .exe
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq wine64 icoutils > /dev/null
+          curl -sSfLo "$HOME/rcedit-x64.exe" https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe
+          wine="$(command -v wine64 || command -v wine)"
+          mkdir -p "$HOME/.config/godot"
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/windows/rcedit = "%s"\nexport/windows/wine = "%s"\n' "$HOME/rcedit-x64.exe" "$wine" > "$HOME/.config/godot/editor_settings-4.tres"
+
       - name: Check the version
         if: startsWith(github.ref, 'refs/tags/launcher-v')
         run: |
@@ -49,6 +57,14 @@ jobs:
 
       - name: Build
         run: GODOT=godot APPIMAGETOOL="appimagetool --appimage-extract-and-run" packaging/build.sh
+
+      - name: Check the icon of the .exe
+        run: |
+          wrestool -x -t 14 build/windows/br-6p-launcher.exe -o exe-icon.ico
+          convert 'exe-icon.ico[0]' -resize 256x256 exe-icon.png
+          diff="$(compare -metric AE exe-icon.png icon.png null: 2>&1 || true)"
+          echo "Pixels that differ from icon.png: $diff"
+          [ "$diff" -lt 2000 ]
 
       - uses: actions/upload-artifact@v4
         with:

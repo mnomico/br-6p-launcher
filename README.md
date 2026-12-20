@@ -38,6 +38,7 @@ Open an [issue](https://github.com/mnomico/br-6p-launcher/issues) with what happ
 
 - Buckshot Roulette by Mike Klubnika and CRITICAL REFLEX. This mod isn't affiliated with them.
 - Wine bottle: [Wine Bottles 01](https://polyhaven.com/a/wine_bottles_01) by Poly Haven (CC0).
+- Icon: a render of the game's shotgun and the mod's wine bottle.
 - Built with [Godot Engine](https://godotengine.org).
 
 ## How it works
