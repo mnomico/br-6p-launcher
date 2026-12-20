@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=BR 6P Launcher
+Comment=Launcher for the Buckshot Roulette 6 player mod
+Exec=br-6p-launcher
+Icon=br-6p-launcher
+Categories=Game;
+Terminal=false
