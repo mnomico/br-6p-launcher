@@ -6,9 +6,9 @@ This launcher finds the game you installed with Steam, builds the mod on your ma
 
 ## Install
 
-1. Download the launcher from the [latest launcher release](https://github.com/mnomico/br-6p-launcher/releases?q=launcher-v):
-   - **Windows:** `br-6p-launcher.exe`. It runs without installing anything.
-   - **Linux:** `BR-6P-Launcher-x86_64.AppImage`. Make it executable (`chmod +x BR-6P-Launcher-x86_64.AppImage`, or from your file manager's properties) and open it. AppImages need FUSE: if it doesn't open, install `fuse2` (Arch), `libfuse2` (Debian, Ubuntu) or `fuse` (Fedora).
+1. Download the launcher from the [latest release](https://github.com/mnomico/br-6p-launcher/releases/latest):
+   - **Windows:** [`br-6p-launcher.exe`](https://github.com/mnomico/br-6p-launcher/releases/latest/download/br-6p-launcher.exe). It runs without installing anything.
+   - **Linux:** [`BR-6P-Launcher-x86_64.AppImage`](https://github.com/mnomico/br-6p-launcher/releases/latest/download/BR-6P-Launcher-x86_64.AppImage). Make it executable (`chmod +x BR-6P-Launcher-x86_64.AppImage`, or from your file manager's properties) and open it. AppImages need FUSE: if it doesn't open, install `fuse2` (Arch), `libfuse2` (Debian, Ubuntu) or `fuse` (Fedora).
 2. Open it. It finds Steam and the game by itself, also in a secondary Steam library. If it doesn't, pick the **Steam folder** or the **Game folder** by hand; it remembers them.
 3. When the status lines at the bottom left are white (not red), click **PLAY WITH THE MOD**.
 
@@ -60,4 +60,4 @@ The project must stay on **Godot 4.1** (4.1.1): `PCKPacker` has to write the pac
 - VCDIFF fixtures, regenerated with `xdelta3`: `tests/fixtures/make_fixtures.sh`
 - Screenshots of every state of the window, in English and Spanish (needs `xvfb-run`): `GODOT=godot tests/ui_states.sh OUT_DIR`
 - Build the `.exe` and the AppImage: `packaging/build.sh` (needs the official 4.1.1 export templates and `appimagetool`).
-- Releases: bump `LAUNCHER_VERSION` in `src/updater.gd`, push a `launcher-vX.Y.Z` tag, and GitHub Actions creates a draft release. Go through [the release checklist](docs/release-checklist.md) before publishing it.
+- Releases: bump `LAUNCHER_VERSION` in `src/updater.gd`, push a `launcher-vX.Y.Z` tag, and GitHub Actions creates a draft release. Go through [the release checklist](docs/release-checklist.md) before publishing it. The latest launcher release is always the repo's **Latest** release, so the install links above keep working; mod releases are published with `--latest=false`.
