@@ -32,3 +32,7 @@ The tests cover the launcher's core over fake folders. Real Steam, Proton, nativ
 
 - [ ] **Uninstall the mod** asks first, then removes `override.cfg` and the `br6p` folder; nothing else in the game folder changes.
 - [ ] The game opens from Steam as the original.
+
+## Publishing
+
+- [ ] Publish the draft with **Set as the latest release** checked: the README's install links point to `releases/latest`.
