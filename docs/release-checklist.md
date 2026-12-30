@@ -22,6 +22,11 @@ The tests cover the launcher's core over fake folders. Real Steam, Proton, nativ
 - [ ] **Open the original** starts the game without the mod: no mod version in the menu.
 - [ ] Started from the Steam library as usual, it's the original game.
 
+## Logs
+
+- [ ] After playing, **Save the game's logs** leaves a `.txt` on the desktop and opens that folder.
+- [ ] The file has the last session at the end, with no player names, Steam or lobby IDs, IP addresses or system user name.
+
 ## Game updated
 
 - [ ] Simulate an update: copy `Buckshot Roulette.exe` aside, then `touch` it (Linux) or change its date (Windows). The launcher rebuilds the mod and both status lines are white.
@@ -36,3 +41,4 @@ The tests cover the launcher's core over fake folders. Real Steam, Proton, nativ
 ## Publishing
 
 - [ ] Publish the draft with **Set as the latest release** checked: the README's install links point to `releases/latest`.
+- [ ] The previous launcher shows "A new launcher is available", and it opens this release.

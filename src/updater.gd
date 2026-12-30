@@ -8,7 +8,7 @@ extends Node
 
 const RELEASES_API := "https://api.github.com/repos/mnomico/br-6p-launcher/releases"
 ## Version of this launcher; the tag of its release is launcher-v + this.
-const LAUNCHER_VERSION := "0.1.0"
+const LAUNCHER_VERSION := "0.2.0"
 const MOD_TAG := "mod-v"
 const LAUNCHER_TAG := "launcher-v"
 

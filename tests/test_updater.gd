@@ -20,7 +20,7 @@ func run() -> void:
 		release("mod-v1.2.3", [["br6p-mod-1.2.3.zip", server.url("/dl/v123.zip")], ["table.png", server.url("/dl/table.png")]]),
 		release("mod-v1.0.0", [["br6p-mod-1.0.0.zip", server.url("/dl/missing.zip")]]),
 		release("mod-v9.9.9", [["br6p-mod-9.9.9.zip", server.url("/dl/missing.zip")]], true),
-		release("launcher-v0.2.0", []),
+		release("launcher-v99.0.0", []),
 	]
 	server.routes["/releases"] = JSON.stringify(releases).to_utf8_buffer()
 
@@ -37,7 +37,7 @@ func run() -> void:
 	expect(store.screenshot() != null, true, "update: and the screenshot of the table")
 	expect(LauncherConfig.load_from(path("config.cfg")).mod_version, "1.2.3", "update: remembers the downloaded version")
 	expect(r.release_url, "https://example.com/mod-v1.2.3", "update: links to the notes of the version")
-	expect(r.launcher_url, "https://example.com/launcher-v0.2.0", "update: notices a newer launcher")
+	expect(r.launcher_url, "https://example.com/launcher-v99.0.0", "update: notices a newer launcher")
 
 	server.routes.erase("/dl/v123.zip")
 	r = await updater.update(store, config)
@@ -63,7 +63,7 @@ func run() -> void:
 	server.routes["/releases"] = JSON.stringify(releases).to_utf8_buffer()
 	r = await updater.update(store, config)
 	expect(r.status, Updater.STATUS_LAUNCHER_OUTDATED, "update: an unknown package format asks for a newer launcher")
-	expect(r.launcher_url, "https://example.com/launcher-v0.2.0", "update: with a link to the launcher release")
+	expect(r.launcher_url, "https://example.com/launcher-v99.0.0", "update: with a link to the launcher release")
 	expect(store.package() != null and store.package().version() == "1.2.3", true, "update: and keeps the package it had")
 
 	expect([Updater.newer("1.10.0", "1.9.9"), Updater.newer("1.0.0", "1.0.0"), Updater.newer("0.9.0", "1.0.0")], [true, false, false], "update: compares versions as numbers")
