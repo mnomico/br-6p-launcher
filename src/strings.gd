@@ -38,6 +38,10 @@ const TABLE := {
 		"mod_uninstalled": "Uninstalled.",
 		"mod_uninstall_left": "Uninstalled, but some files were left because they changed: %s.",
 		"launch_failed": "Steam couldn't be started.",
+		"logs": "Save the game's logs",
+		"logs_saved": "Logs saved, without names or IDs: %s.",
+		"logs_none": "The game hasn't written any logs yet.",
+		"logs_failed": "The logs couldn't be saved.",
 	},
 	"es": {
 		"title": "BUCKSHOT ROULETTE",
@@ -73,6 +77,10 @@ const TABLE := {
 		"mod_uninstalled": "Desinstalado.",
 		"mod_uninstall_left": "Desinstalado, pero quedaron archivos que cambiaron: %s.",
 		"launch_failed": "No se pudo abrir Steam.",
+		"logs": "Guardar los registros del juego",
+		"logs_saved": "Registros guardados, sin nombres ni IDs: %s.",
+		"logs_none": "El juego todavía no escribió registros.",
+		"logs_failed": "No se pudieron guardar los registros.",
 	},
 }
 

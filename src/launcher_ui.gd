@@ -208,6 +208,19 @@ func _on_uninstall_confirmed() -> void:
 	_play.disabled = true
 
 
+## Saves the game's logs on the desktop, for a bug report, and opens that folder.
+func _save_logs() -> void:
+	var dir := OS.get_system_dir(OS.SYSTEM_DIR_DESKTOP)
+	var file := "buckshot-logs-%s.txt" % Time.get_datetime_string_from_system().replace(":", "-")
+	var logs := GameLogs.find(game_dir)
+	var saved := GameLogs.export_txt(logs, dir.path_join(file)) if logs != "" else 0
+	if saved > 0:
+		_set_line(_mod_text, "mod", "ok", Strings.t("logs_saved") % file)
+		OS.shell_open(dir)
+	else:
+		_set_line(_mod_text, "mod", "fail", Strings.t("logs_none" if saved == 0 else "logs_failed"))
+
+
 ## Shows the discreet notice of a newer launcher (#39).
 func show_launcher_update(url : String) -> void:
 	_update.tooltip_text = url
@@ -294,6 +307,7 @@ func _build() -> void:
 	_update.visible = false
 	_steam_item = _item(corner, Strings.t("steam_folder"), "Small", _pick.bind("steam"))
 	_game_item = _item(corner, Strings.t("game_folder"), "Small", _pick.bind("game"))
+	_item(corner, Strings.t("logs"), "Small", _save_logs)
 	_item(corner, Strings.t("repo"), "Small", func(): OS.shell_open(REPO_URL))
 	for item in corner.get_children():
 		item.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
