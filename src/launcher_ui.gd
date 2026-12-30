@@ -208,12 +208,12 @@ func _on_uninstall_confirmed() -> void:
 	_play.disabled = true
 
 
-## Packs the game's logs on the desktop, for a bug report, and opens that folder.
+## Saves the game's logs on the desktop, for a bug report, and opens that folder.
 func _save_logs() -> void:
 	var dir := OS.get_system_dir(OS.SYSTEM_DIR_DESKTOP)
-	var file := "buckshot-logs-%s.zip" % Time.get_datetime_string_from_system().replace(":", "-")
+	var file := "buckshot-logs-%s.txt" % Time.get_datetime_string_from_system().replace(":", "-")
 	var logs := GameLogs.find(game_dir)
-	var saved := GameLogs.export_zip(logs, dir.path_join(file)) if logs != "" else 0
+	var saved := GameLogs.export_txt(logs, dir.path_join(file)) if logs != "" else 0
 	if saved > 0:
 		_set_line(_mod_text, "mod", "ok", Strings.t("logs_saved") % file)
 		OS.shell_open(dir)

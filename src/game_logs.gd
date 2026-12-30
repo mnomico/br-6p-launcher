@@ -1,12 +1,15 @@
 class_name GameLogs
 extends RefCounted
-## Collects the logs the game writes into a .zip to attach to a bug report. Steam
+## Collects the logs the game writes into a text file to attach to a bug report. Steam
 ## IDs, lobby IDs, player names, IP addresses and the system's user name are
 ## replaced: the same player gets the same alias in every file.
 
 const USER_DATA := "Godot/app_userdata/Buckshot Roulette/logs"
 ## Under the game's Steam library, when the game runs with Proton.
 const PROTON_ROAMING := "steamapps/compatdata/%d/pfx/drive_c/users/steamuser/AppData/Roaming" % SteamLocator.APP_ID
+const LAST_LOG := "godot.log"
+## So that it fits in a chat message (Discord takes up to 10 MB).
+const MAX_SIZE := 8_000_000
 const STEAM_ID := "\\b7656119\\d{10}\\b"
 const LOBBY_ID := "\\b10977\\d{13}\\b"
 ## Where the game writes player names, one group per name.
@@ -35,24 +38,36 @@ static func find(game_dir : String, os_name := OS.get_name(), appdata := OS.get_
 	return dir if DirAccess.dir_exists_absolute(dir) else ""
 
 
-## Writes every log of logs_dir into the .zip at zip_path. Returns how many it
-## wrote: 0 if there are none, -1 if the file can't be written.
-static func export_zip(logs_dir : String, zip_path : String) -> int:
+## Writes the logs of logs_dir into one text file, the oldest session first. If they
+## don't fit in max_size characters, it leaves the oldest ones out. Returns how many
+## sessions it wrote: 0 if there are none, -1 if the file can't be written.
+static func export_txt(logs_dir : String, txt_path : String, max_size := MAX_SIZE) -> int:
+	var files := Array(DirAccess.get_files_at(logs_dir)).filter(func(f): return f.ends_with(".log"))
+	files.sort()
+	# The game renames the older ones to godot<date>.log: godot.log is the last session.
+	if files.has(LAST_LOG):
+		files.erase(LAST_LOG)
+		files.append(LAST_LOG)
 	var texts := {}
-	for file in DirAccess.get_files_at(logs_dir):
-		if file.ends_with(".log"):
-			texts[file] = FileAccess.get_file_as_string(logs_dir.path_join(file))
+	for file in files:
+		texts[file] = FileAccess.get_file_as_string(logs_dir.path_join(file))
 	if texts.is_empty():
 		return 0
 	var clean := anonymize(texts)
-	var zip := ZIPPacker.new()
-	if zip.open(zip_path) != OK:
+	var sections := PackedStringArray()
+	var size := 0
+	files.reverse()
+	for file in files:
+		var section := "===== %s =====\n%s\n" % [file, clean[file]]
+		size += section.length()
+		if size > max_size and not sections.is_empty():
+			break
+		sections.insert(0, section)
+	var out := FileAccess.open(txt_path, FileAccess.WRITE)
+	if out == null:
 		return -1
-	for file in clean:
-		if zip.start_file(file) != OK or zip.write_file(clean[file].to_utf8_buffer()) != OK or zip.close_file() != OK:
-			zip.close()
-			return -1
-	return clean.size() if zip.close() == OK else -1
+	out.store_string("\n".join(sections))
+	return sections.size() if out.get_error() == OK else -1
 
 
 ## The same texts (file name -> text) without personal data.

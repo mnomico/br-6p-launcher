@@ -32,7 +32,7 @@ Use **Uninstall the mod** at the bottom right of the launcher. It removes only t
 
 ## Bug reports
 
-Open an [issue](https://github.com/mnomico/br-6p-launcher/issues) with what happened, your system (Windows or Linux) and the versions the launcher and the game's menu show. If something failed during a match or in the lobby, attach the game's logs: **Save the game's logs**, at the bottom right of the launcher, leaves a `.zip` on your desktop. It replaces player names, Steam and lobby IDs, IP addresses and your system user name, but take a look before you post it. The game keeps only the last few sessions, so save them soon.
+Open an [issue](https://github.com/mnomico/br-6p-launcher/issues) with what happened, your system (Windows or Linux) and the versions the launcher and the game's menu show. If something failed during a match or in the lobby, attach the game's logs: **Save the game's logs**, at the bottom right of the launcher, leaves a `.txt` on your desktop. It replaces player names, Steam and lobby IDs, IP addresses and your system user name, but take a look before you post it. The game keeps only the last few sessions, so save them soon.
 
 ## Credits
 
