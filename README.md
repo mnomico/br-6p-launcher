@@ -28,7 +28,7 @@ The `.exe` isn't signed, so Windows may show "Windows protected your PC". Click 
 
 ## Uninstall
 
-Use **Uninstall the mod** at the bottom right of the launcher. It removes only the files it installed (`override.cfg` and the `br6p` folder next to the game's `.exe`) and leaves anything that changed since. Then delete the launcher.
+Use **Uninstall the mod** in the launcher. It removes only the files it installed (`override.cfg` and the `br6p` folder next to the game's `.exe`) and leaves anything that changed since. Then delete the launcher.
 
 ## Bug reports
 
